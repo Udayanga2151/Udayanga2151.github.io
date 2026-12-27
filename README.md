@@ -21,6 +21,7 @@ Then open http://localhost:8000. The VS Code Live Server extension works too.
 | `css/style.css` | All styles. Colours are the variables at the top |
 | `js/home.js` | Home page: hero robot, laptop, journey robot, details windows |
 | `js/calendar.js` | Calendar in the contact section |
+| `js/phone.js` | Phone experience: the dock, and the track you draw for the robot |
 | `js/menu.js` | Phone menu |
 
 ## Common changes
