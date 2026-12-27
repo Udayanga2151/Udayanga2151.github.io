@@ -17,6 +17,7 @@
 
 ### Fixed
 - Sold-out store items can no longer be ordered.
+- Returning visitors saw the new pages with the old saved styles. CSS and JS links now carry a version number.
 
 ### Removed
 - Test product and the old store name.
