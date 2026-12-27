@@ -21,11 +21,13 @@ Then open http://localhost:8000. The VS Code Live Server extension works too.
 | `css/style.css` | All styles. Colours are the variables at the top |
 | `js/home.js` | Home page: hero robot, laptop, journey robot, details windows |
 | `js/calendar.js` | Calendar in the contact section |
+| `js/phone.js` | Phone experience: the dock, and the track you draw for the robot |
 | `js/menu.js` | Phone menu |
 
 ## Common changes
 
 - **Every update:** change the date, in both places, on the `<time id="updated">` line in `index.html`.
+- **After changing a CSS or JS file:** raise the number after `?v=` on its link in every HTML page. Browsers keep a saved copy of the old file until the link changes.
 - **Add a software project:** copy an `<article class="step">` in `index.html`, then add its two screenshots to `images/work/` and to `#scr` and `#pho`, in the same order. Add one `<i>` to `#tint` and one button to `#pick` too. The desktop screenshot can be a tall page: it scrolls inside the laptop.
 - **Mark a store item as sold out:** replace its order link with `<p class="out">Sold out</p>`.
 - **Add an image:** save it as WebP, about 1100px wide or less.

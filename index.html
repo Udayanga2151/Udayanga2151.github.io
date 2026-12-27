@@ -16,9 +16,9 @@
 <link rel="icon" type="image/png" href="images/icon-48.png">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
  <a href="index.html" class="name"><b>Lakshan U. Deshapriya</b></a>
@@ -36,8 +36,8 @@
    <p>Engineering undergraduate at Ruhuna who builds software for small businesses, and robots for competitions.</p>
    <div class="acts"><a class="btn" href="#work">See my work</a><a class="btn line" href="#contact">Contact me</a></div>
   </div>
-  <p class="hint" id="hint">Move around. The robot follows the line to you.</p>
-  <img id="me" src="images/me.webp" srcset="images/me-s.webp 480w, images/me.webp 519w, images/me-l.webp 1034w" sizes="(max-width:860px) 82vw, 560px" width="519" height="848" fetchpriority="high" alt="Lakshan speaking into a microphone, wearing a blue shirt">
+  <p class="hint" id="hint"><span>Move around. The robot follows the line to you.</span><span>Tap anywhere. The robot comes to you.</span></p>
+  <img id="me" src="images/me.webp" srcset="images/me-s.webp 480w, images/me.webp 519w, images/me-l.webp 1034w" sizes="(max-width:860px) 82vw, 37vw" width="519" height="848" fetchpriority="high" alt="Lakshan speaking into a microphone, wearing a blue shirt">
  </div>
 </section>
 
@@ -90,7 +90,7 @@
  </div>
 </div></section>
 
-<section class="build"><div class="wrap">
+<section class="build" id="builds"><div class="wrap">
  <h2>Things I built by hand</h2>
  <p class="lead">Competition robots, a traffic system and an assistive glove, made with university teams.</p>
  <ul class="grid">
@@ -149,6 +149,17 @@
 <dialog id="d-mechalift" aria-labelledby="h-mechalift"><img src="images/mechalift.webp" loading="lazy" alt=""><div><h2 id="h-mechalift">Mechalift</h2><p>A purely mechanical cargo-handling system made for MEXCELLENCE 2026. It retrieves, lifts, carries and unloads its load without a single electrical part. Lakshan led the team to 2nd runner-up at the Department of Mechanical and Manufacturing Engineering, University of Ruhuna.</p><dl><dt>Focus</dt><dd>Mechanical design, zero-power mechanisms, prototyping, team leadership</dd><dt>Status</dt><dd>Completed</dd></dl><form method="dialog"><button class="btn">Close</button></form></div></dialog>
 <dialog id="d-glove" aria-labelledby="h-glove"><img src="images/glove.webp" loading="lazy" alt=""><div><h2 id="h-glove">Sign language glove</h2><p>A wearable prototype that tracks finger flex and hand orientation, and turns sign language gestures into text and speech in real time. The aim is low-cost hardware, so that everyday assistive technology becomes affordable.</p><dl><dt>Focus</dt><dd>Assistive hardware, affordable sensing, gesture recognition, embedded systems</dd><dt>Status</dt><dd>In progress</dd></dl><form method="dialog"><button class="btn">Close</button></form></div></dialog>
 <dialog id="d-nextrone" aria-labelledby="h-nextrone"><img src="images/nextrone.webp" loading="lazy" alt=""><div><h2 id="h-nextrone">Nextrone line-following robot</h2><p>An autonomous robot designed and tuned to follow a track precisely at REXTRO 2025, University of Ruhuna. It competed in the university category as Team Nextrone and finished in the top 15.</p><dl><dt>Focus</dt><dd>Autonomous tracking, sensor integration, calibration, teamwork</dd><dt>Status</dt><dd>Completed</dd></dl><form method="dialog"><button class="btn">Close</button></form></div></dialog>
+<section class="play" id="play"><div class="wrap">
+ <h2>Your turn to drive</h2>
+ <p class="lead">Hold the robot and draw it a track to the envelope.</p>
+ <div id="pad">
+  <svg id="ink" aria-hidden="true"><path id="ghost" fill="none"/><path id="drawn" fill="none"/></svg>
+  <a id="goal" href="mailto:deslakshan2151@gmail.com" aria-label="Email me"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="16" width="48" height="34" rx="6"/><path id="flap" d="M10 20l22 17 22-17"/></svg></a>
+  <div id="grab" aria-hidden="true"><svg width="76" height="76" viewBox="-36 -36 72 72"><rect x="-20" y="-31" width="16" height="9" rx="3" fill="var(--shade)"/><rect x="-20" y="22" width="16" height="9" rx="3" fill="var(--shade)"/><rect x="-28" y="-23" width="52" height="46" rx="9" fill="var(--body)"/><path d="M-28 6h52v8a9 9 0 0 1-9 9h-34a9 9 0 0 1-9-9z" fill="var(--shade)"/><rect x="-18" y="-13" width="22" height="26" rx="4" fill="var(--eye)"/><rect x="24" y="-17" width="8" height="34" rx="3" fill="var(--eye)" stroke="var(--body)"/><circle cx="28" cy="-9" r="2.6" fill="var(--body)"/><circle cx="28" cy="0" r="2.6" fill="var(--body)"/><circle cx="28" cy="9" r="2.6" fill="var(--body)"/></svg></div>
+  <p id="say" role="status"></p>
+  <div id="won" hidden><strong>Delivered.</strong><span>Now send me the real one.</span><div class="acts"><a class="btn" href="mailto:deslakshan2151@gmail.com">Email me</a><button class="btn line" id="again">Drive again</button></div></div>
+ </div>
+</div></section>
 </main>
 
 <footer id="contact"><div class="wrap">
@@ -168,8 +179,10 @@
  </div>
  <small>&copy; 2026 Lakshan U. Deshapriya</small>
 </div></footer>
-<script src="js/menu.js" defer></script>
-<script src="js/home.js" defer></script>
-<script src="js/calendar.js" defer></script>
+<nav id="dock" aria-label="Sections"><div id="rail" aria-hidden="true"><i></i></div><div id="rider" aria-hidden="true"><svg width="40" height="40" viewBox="-36 -36 72 72"><rect x="-20" y="-31" width="16" height="9" rx="3" fill="var(--shade)"/><rect x="-20" y="22" width="16" height="9" rx="3" fill="var(--shade)"/><rect x="-28" y="-23" width="52" height="46" rx="9" fill="var(--body)"/><path d="M-28 6h52v8a9 9 0 0 1-9 9h-34a9 9 0 0 1-9-9z" fill="var(--shade)"/><rect x="-18" y="-13" width="22" height="26" rx="4" fill="var(--eye)"/><rect x="24" y="-17" width="8" height="34" rx="3" fill="var(--eye)" stroke="var(--body)"/><circle cx="28" cy="-9" r="2.6" fill="var(--body)"/><circle cx="28" cy="0" r="2.6" fill="var(--body)"/><circle cx="28" cy="9" r="2.6" fill="var(--body)"/></svg></div><a href="#work"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg>Work</a><a href="#builds"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>Builds</a><a href="#skills"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Skills</a><a href="#journey"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>Journey</a><a href="#contact"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>Contact</a></nav>
+<script src="js/menu.js?v=1" defer></script>
+<script src="js/home.js?v=2" defer></script>
+<script src="js/calendar.js?v=1" defer></script>
+<script src="js/phone.js?v=1" defer></script>
 </body>
 </html>

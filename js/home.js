@@ -2,7 +2,7 @@
 // effect moves with transform or opacity, so scrolling stays smooth.
 {
 const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
-const calm = matchMedia('(prefers-reduced-motion:reduce)'), mouse = matchMedia('(hover:hover) and (pointer:fine)');
+const phone = matchMedia('(max-width:860px)'), calm = matchMedia('(prefers-reduced-motion:reduce)'), mouse = matchMedia('(hover:hover) and (pointer:fine)');
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => 1 - (1 - t) ** 3;
 
 // Splits an SVG path into points, so the robots never have to ask the browser for them.
@@ -18,15 +18,19 @@ function pose(pts, t) {
 
 // ---- Hero: the robot drives along the line to the point nearest the pointer
 {
-  const hero = document.querySelector('.hero'), svg = $('track'), bot = $('hbot'), pts = sample($('t0'), 400);
+  const hero = document.querySelector('.hero'), svg = $('track'), bot = $('hbot'), wideLine = $('t0').getAttribute('d'), wideBox = svg.getAttribute('viewBox');
+  // Phones get their own line, which winds behind the portrait.
+  const pick = () => { $('t0').setAttribute('d', phone.matches ? 'M-40 70C90 10 370 10 352 150S40 210 34 340 150 500 430 452' : wideLine); svg.setAttribute('viewBox', phone.matches ? '0 0 390 520' : wideBox); return sample($('t0'), 400); };
+  let pts = pick();
   let at = .02, to = .3, turn = null, run = 0, last = 0, seen = true;
   const born = performance.now();
   const put = back => {
     const [x, y, a] = pose(pts, at); let want = back ? a + 180 : a;
     if (turn === null) turn = want;
     turn += ((want - turn + 540) % 360 - 180) * .16;
-    bot.setAttribute('transform', `translate(${x} ${y}) rotate(${turn}) scale(1.15)`);
+    bot.setAttribute('transform', `translate(${x} ${y}) rotate(${turn}) scale(${phone.matches ? .9 : 1.15})`);
   };
+  phone.addEventListener('change', () => { pts = pick(); put(); });
   const step = now => {
     run = 0; const dt = Math.min(.05, (now - last) / 1000); last = now;
     const d = to - at, back = d < 0;
@@ -76,8 +80,10 @@ function lay() {
   m = { vh: innerHeight, max: document.documentElement.scrollHeight - innerHeight, road: top(road), rh: road.clientHeight, stops, wide: !small,
     steps: steps.map(s => [top(s), s.offsetHeight]), links: links.map(l => { const e = document.querySelector(l.hash); return [top(e), e.offsetHeight]; }),
     wires: wires.map(e => [top(e), e.offsetHeight]), pin: top($('steps')), run: $('steps').offsetHeight, scr: $('scr').clientHeight, pho: $('pho').clientHeight };
-  sec = -2; draw(); wake();
+  sec = -2; if (small) deck(); draw(); wake();
 }
+// Phones: projects are a deck you swipe, and the background follows the card in the middle.
+function deck() { const s = $('steps'); show(clamp(Math.round(s.scrollLeft / (steps[1].offsetLeft - steps[0].offsetLeft)), 0, steps.length - 1)); }
 function draw() {
   const [x, y, a] = pose(pts, shown);
   line.style.strokeDashoffset = len * (1 - shown);
@@ -87,8 +93,8 @@ function draw() {
 function tick() {
   run = 0; const y = scrollY, still = calm.matches, half = y + m.vh / 2;
   $('fill').style.transform = `scaleX(${clamp(y / m.max)})`;
-  mark(m.links.findIndex(([t, h]) => half >= t && half < t + h));
-  if (half > m.pin && y < m.pin + m.run) m.wires.forEach(([t, h], i) => wires[i].firstElementChild.style.transform = `scaleY(${still ? 1 : clamp((half - t) / h)})`);
+  if (m.wide) mark(m.links.findIndex(([t, h]) => half >= t && half < t + h));
+  if (m.wide && half > m.pin && y < m.pin + m.run) m.wires.forEach(([t, h], i) => wires[i].firstElementChild.style.transform = `scaleY(${still ? 1 : clamp((half - t) / h)})`);
   if (y < m.vh) $('me').style.transform = still || !m.wide ? 'none' : `translateY(${y * .1}px)`;
   if (m.wide) {
     let i = m.steps.findIndex(([t, h]) => half < t + h); if (i < 0) i = steps.length - 1; show(i);
@@ -108,6 +114,7 @@ function wake() { if (!run && m) run = requestAnimationFrame(tick); }
 road.classList.toggle('live', !calm.matches);
 addEventListener('scroll', wake, { passive: true }); calm.addEventListener('change', wake);
 const ro = new ResizeObserver(lay); ro.observe(document.body); addEventListener('resize', lay);
+$('steps').addEventListener('scroll', () => { if (m && !m.wide) deck(); }, { passive: true });
 for (const im of shots) im.addEventListener('load', wake);
 
 // ---- Laptop: tilts with the mouse, and the bars under it jump between projects
@@ -115,7 +122,7 @@ if (mouse.matches && !calm.matches) {
   $('pane').addEventListener('pointermove', e => { const r = $('pane').getBoundingClientRect(); gx = (e.clientX - r.left) / r.width * 2 - 1; gy = (e.clientY - r.top) / r.height * 2 - 1; wake(); });
   $('pane').addEventListener('pointerleave', () => { gx = gy = 0; wake(); });
 }
-picks.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: m.steps[i][0] + m.steps[i][1] / 2 - m.vh / 2 })));
+picks.forEach((b, i) => b.addEventListener('click', () => !m.wide ? $('steps').scrollTo({ left: steps[i].offsetLeft - steps[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' }) : scrollTo({ top: m.steps[i][0] + m.steps[i][1] / 2 - m.vh / 2 })));
 
 // ---- Build details, and the copy button
 document.addEventListener('click', e => {
